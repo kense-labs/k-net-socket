@@ -7,6 +7,6 @@ fn law(index: i64, expected: bool, actual: bool, post: bool) {
 }
 fn main() {
     for i in 8 { var p = net_socket::Pool { .. }; for j in i { net_socket::add(p, j + 1); }
-        for j in 8 { let id, t = net_socket::borrow_socket(p); law(i * 8 + j, j < i, id > 0, if j < i { id == j + 1 && t == j + 1 } else { p.next == i + 1 }); }
-        for j in i { assert(net_socket::release(p, j + 1) && !net_socket::release(p, j + 1)); } }
+        for j in 8 { let id, t = net_socket::borrow_socket(p); law(i * 16 + j, j < i, id > 0, if j < i { id == j + 1 && t == j + 1 } else { p.next == i + 1 }); }
+        for j in 8 { let first = net_socket::release(p, j + 1); law(i * 16 + 8 + j, j < i, first, !net_socket::release(p, j + 1)); } }
 }
