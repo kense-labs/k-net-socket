@@ -1,0 +1,8 @@
+{
+  "scope": "最多 32 个套接字的独占借用池，归还时校验票号，关闭池时拒绝仍有待归还的句柄。",
+  "domain": "0 到 7 个句柄与借用次数组合，检查双重归还。",
+  "mutant": [
+    "    for i in p.n { if p.token[i] == 0 { p.token[i] = p.next; p.next += 1; return p.ids[i], p.token[i]; } }",
+    "    for i in p.n { if p.token[i] != 0 { p.token[i] = p.next; p.next += 1; return p.ids[i], p.token[i]; } }"
+  ]
+}
