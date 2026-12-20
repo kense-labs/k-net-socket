@@ -10,6 +10,7 @@ fn main() {
 
     var p = net_socket::Pool { .. }; assert(net_socket::add(p, c) && !net_socket::add(p, c)); let id, t = net_socket::borrow_socket(p);
     assert(!net_socket::close(p) && net::write(id, "x") == 1); var b: u8[>..] = []; assert(net::read(peer, b, 1) == 1 && b[..] == "x");
+    let id2, t2 = net_socket::borrow_socket(p); assert(id2 == -1 && t2 == 0);
     assert(net_socket::release(p, t) && net_socket::close(p));
     print("E2E OK");
 }
